@@ -1,0 +1,53 @@
+{
+  "start": {
+    "message": "NewAge Bot'a hoş geldiniz! 👋\n\nBu bot ile çeşitli işlemler yapabilirsiniz. Ana menüden başlayabilirsiniz.",
+    "help_message": "Bu mesaj /start komutu ile gönderildi. Herhangi bir sorunuz varsa /help komutu ile yardım alabilirsiniz.",
+    "deeplink_welcome": "Davetiniz için teşekkürler! Bot'a hoş geldiniz! 🎉"
+  },
+  "help": {
+    "message": "📚 Yardım Menüsü\n\nMevcut komutlar:\n/start - Bot'u başlat\n/help - Bu yardım menüsü\n/settings - Ayarları yönet\n/menu - Ana menü\n\n📖 Kullanım kılavuzu için /help adımını takip edin."
+  },
+  "settings": {
+    "title": "⚙️ Ayarlar",
+    "language": "Dil: {{lang}}",
+    "notifications": "Bildirimler: {{status}}",
+    "privacy": "Gizlilik: {{status}}",
+    "timezone": "Saat Dilimi: {{timezone}}",
+    "language_updated": "✅ Dil {{lang}} olarak güncellendi",
+    "notifications_updated": "✅ Bildirimler {{status}}",
+    "privacy_updated": "✅ Gizlilik modu {{status}}",
+    "timezone_updated": "✅ Saat dilimi {{timezone}} olarak güncellendi"
+  },
+  "menu": {
+    "title": "📋 Ana Menü",
+    "options": {
+      "media": "📁 Medya Dosyaları",
+      "payments": "💰 Ödemeler",
+      "profile": "👤 Profil",
+      "support": "💬 Destek"
+    }
+  },
+  "profile": {
+    "title": "👤 Profil",
+    "username": "Kullanıcı adı: {{username}}",
+    "first_name": "Ad: {{first_name}}",
+    "last_name": "Soyad: {{last_name}}",
+    "language": "Dil: {{language}}",
+    "member_since": "Üye: {{date}}"
+  },
+  "payments": {
+    "title": "💰 Ödemeler",
+    "no_payments": "Henüz ödeme bulunmamaktadır",
+    "payment_id": "Ödeme ID: {{id}}",
+    "amount": "Miktar: {{amount}} {{currency}}",
+    "status": "Durum: {{status}}",
+    "date": "Tarih: {{date}}",
+    "make_payment": "💳 Ödeme Yap",
+    "history": "📊 Geçmiş"
+  },
+  "support": {
+    "title": "💬 Destek",
+    "message": "Size nasıl yardımcı olabiliriz?\n\nMevcut seçenekler:\n• Teknik destek\n• Hesap sorunları\n• Geri bildirim\n• Diğer",
+    "contact_admin": "Yöneticilerimiz sizinle iletişime geçecektir."
+  }
+}

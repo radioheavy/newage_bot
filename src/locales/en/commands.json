@@ -1,0 +1,53 @@
+{
+  "start": {
+    "message": "Welcome to NewAge Bot! 👋\n\nYou can perform various operations with this bot. Start from the main menu.",
+    "help_message": "This message was sent with /start command. If you have any questions, you can get help with /help command.",
+    "deeplink_welcome": "Thanks for your invitation! Welcome to the Bot! 🎉"
+  },
+  "help": {
+    "message": "📚 Help Menu\n\nAvailable commands:\n/start - Start the bot\n/help - This help menu\n/settings - Manage settings\n/menu - Main menu\n\n📖 Follow /help for usage guide."
+  },
+  "settings": {
+    "title": "⚙️ Settings",
+    "language": "Language: {{lang}}",
+    "notifications": "Notifications: {{status}}",
+    "privacy": "Privacy: {{status}}",
+    "timezone": "Timezone: {{timezone}}",
+    "language_updated": "✅ Language updated to {{lang}}",
+    "notifications_updated": "✅ Notifications {{status}}",
+    "privacy_updated": "✅ Privacy mode {{status}}",
+    "timezone_updated": "✅ Timezone updated to {{timezone}}"
+  },
+  "menu": {
+    "title": "📋 Main Menu",
+    "options": {
+      "media": "📁 Media Files",
+      "payments": "💰 Payments",
+      "profile": "👤 Profile",
+      "support": "💬 Support"
+    }
+  },
+  "profile": {
+    "title": "👤 Profile",
+    "username": "Username: {{username}}",
+    "first_name": "First Name: {{first_name}}",
+    "last_name": "Last Name: {{last_name}}",
+    "language": "Language: {{language}}",
+    "member_since": "Member since: {{date}}"
+  },
+  "payments": {
+    "title": "💰 Payments",
+    "no_payments": "No payments yet",
+    "payment_id": "Payment ID: {{id}}",
+    "amount": "Amount: {{amount}} {{currency}}",
+    "status": "Status: {{status}}",
+    "date": "Date: {{date}}",
+    "make_payment": "💳 Make Payment",
+    "history": "📊 History"
+  },
+  "support": {
+    "title": "💬 Support",
+    "message": "How can we help you?\n\nAvailable options:\n• Technical support\n• Account issues\n• Feedback\n• Other",
+    "contact_admin": "Our administrators will contact you."
+  }
+}

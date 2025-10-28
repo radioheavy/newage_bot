@@ -1,0 +1,207 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String              @id @default(cuid())
+  telegramId        BigInt              @unique
+  username          String?             @db.VarChar(255)
+  firstName         String              @db.VarChar(255)
+  lastName          String?             @db.VarChar(255)
+  languageCode      String?             @db.VarChar(10)
+  isBot             Boolean             @default(false)
+  isPremium         Boolean             @default(false)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  settings          UserSettings?
+  sessions          UserSession[]
+  payments          Payment[]
+  mediaFiles        MediaFile[]
+  deepLinks         DeepLink[]
+  rateLimits        RateLimit[]
+  logs              ActivityLog[]
+
+  @@index([telegramId])
+  @@index([username])
+  @@map("users")
+}
+
+model UserSettings {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  language            String   @default("tr") @db.VarChar(10)
+  notifications       Boolean  @default(true)
+  privacyMode         Boolean  @default(false)
+  timezone            String   @default("UTC") @db.VarChar(50)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("user_settings")
+}
+
+model UserSession {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sessionId   String   @unique @db.VarChar(255)
+  scene       String?  @db.VarChar(255)
+  state       Json?
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sessionId])
+  @@index([scene])
+  @@map("user_sessions")
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  telegramPaymentId String?       @unique
+  provider          String        @db.VarChar(50)
+  amount            Decimal       @db.Decimal(10, 2)
+  currency          String        @db.VarChar(3)
+  status            PaymentStatus @default(PENDING)
+
+  description       String?       @db.Text
+  invoicePayload    String?       @db.Text
+
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  completedAt       DateTime?
+
+  @@index([userId])
+  @@index([status])
+  @@map("payments")
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+model MediaFile {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fileId      String    @unique @db.VarChar(255)
+  fileUniqueId String   @unique @db.VarChar(255)
+  fileType    FileType
+  fileSize    Int?
+  mimeType    String?   @db.VarChar(255)
+
+  s3Key       String?   @db.VarChar(500)
+  s3Url       String?   @db.Text
+
+  width       Int?
+  height      Int?
+  duration    Int?
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([fileType])
+  @@map("media_files")
+}
+
+enum FileType {
+  PHOTO
+  VIDEO
+  AUDIO
+  DOCUMENT
+  VOICE
+  ANIMATION
+  STICKER
+}
+
+model DeepLink {
+  id          String    @id @default(cuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  token       String    @unique @db.VarChar(255)
+  type        String    @db.VarChar(50)
+  payload     Json?
+  used        Boolean   @default(false)
+  usedAt      DateTime?
+
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  @@index([token])
+  @@index([type])
+  @@index([used])
+  @@map("deeplinks")
+}
+
+model RateLimit {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  key         String    @db.VarChar(255)
+  count       Int       @default(1)
+  windowStart DateTime
+  expiresAt   DateTime
+
+  @@index([userId])
+  @@index([key])
+  @@index([expiresAt])
+  @@map("rate_limits")
+}
+
+model ActivityLog {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  action      String     @db.VarChar(100)
+  command     String?    @db.VarChar(255)
+  scene       String?    @db.VarChar(255)
+  metadata    Json?
+  ipAddress   String?    @db.VarChar(45)
+
+  createdAt   DateTime   @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([command])
+  @@index([createdAt])
+  @@map("activity_logs")
+}
+
+model AdminUser {
+  id          String    @id @default(cuid())
+  telegramId  BigInt    @unique
+  username    String?   @db.VarChar(255)
+  role        AdminRole @default(MODERATOR)
+  isActive    Boolean   @default(true)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("admin_users")
+}
+
+enum AdminRole {
+  SUPERADMIN
+  ADMIN
+  MODERATOR
+}
